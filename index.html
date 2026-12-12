@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapshot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Nunito Sans", Arial, sans-serif;
+            color: #555;
+            padding-left: 60px;
+        }
+
+        a {
+            color: #1cb5ff;
+            text-decoration: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 60px;
+            height: 100vh;
+            background-color: #1f2a36;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            padding-top: 22px;
+            z-index: 10;
+        }
+
+        .sidebar svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .sidebar a:hover svg {
+            fill: #1cb5ff;
+        }
+
+        .banner {
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                        url("images/banner.jpg") center / cover;
+        }
+
+        .banner h1 {
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 28px;
+            font-size: 14px;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .button.dark {
+            background-color: #1f2a36;
+        }
+
+        .button.blue {
+            background-color: #1cb5ff;
+        }
+
+        .button:hover {
+            opacity: 0.85;
+        }
+
+        .gallery {
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 400;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 1300px;
+            margin: 0 auto 30px;
+        }
+
+        .grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            border-radius: 3px;
+            transition: transform 0.3s;
+        }
+
+        .grid img:hover {
+            transform: scale(1.03);
+        }
+
+        .info {
+            background-color: #d9d9d9;
+            padding: 60px 30px;
+        }
+
+        .info .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .info h2 {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .info p {
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        .social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social svg {
+            width: 20px;
+            height: 20px;
+            fill: #1cb5ff;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            font-family: inherit;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        form .button {
+            width: 100%;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding-left: 40px;
+            }
+
+            .sidebar {
+                width: 40px;
+            }
+
+            .banner h1 {
+                font-size: 28px;
+            }
+
+            .gallery,
+            .info {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="#home" title="Home">
+            <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
+        </a>
+        <a href="#gallery" title="Gallery">
+            <svg viewBox="0 0 24 24"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+        </a>
+        <a href="#contact" title="Contact">
+            <svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13v2h8v-2zm0 4v2h8v-2z"/></svg>
+        </a>
+    </nav>
+
+    <header class="banner" id="home">
+        <h1>Hey, I'm Snapshot</h1>
+        <p>A fully responsive gallery template by <a href="#">TEMPLATED</a></p>
+        <a href="#gallery" class="button dark">Continue</a>
+    </header>
+
+    <section class="gallery" id="gallery">
+        <h2>What's New</h2>
+
+        <div class="grid">
+            <img src="images/thumbs/01.jpg" alt="Photo 1">
+            <img src="images/thumbs/02.jpg" alt="Photo 2">
+            <img src="images/thumbs/03.jpg" alt="Photo 3">
+            <img src="images/thumbs/05.jpg" alt="Photo 4">
+            <img src="images/thumbs/06.jpg" alt="Photo 5">
+            <img src="images/thumbs/07.jpg" alt="Photo 6">
+            <img src="images/thumbs/09.jpg" alt="Photo 7">
+            <img src="images/thumbs/10.jpg" alt="Photo 8">
+        </div>
+
+        <a href="#" class="button blue">Full Gallery</a>
+    </section>
+
+    <section class="info" id="contact">
+        <div class="container">
+
+            <div class="about">
+                <h2>About Me</h2>
+                <p>Mus sed interdum nunc dictum rutrum scelerisque erat a parturient condimentum potenti dapibus vestibulum condimentum per tristique porta. Torquent a ut consectetur a vel ullamcorper a commodo a mattis ipsum class quam sed eros vestibulum quisque a eu nulla scelerisque a elementum vestibulum.</p>
+                <p>Aliquet dolor ultricies sem rhoncus dolor ullamcorper pharetra dis condimentum ullamcorper rutrum vehicula id nisi vel aptent orci litora hendrerit penatibus erat ad sit. In a semper velit eleifend a viverra adipiscing a phasellus urna praesent parturient integer ultrices montes parturient suscipit posuere quis aenean. Parturient euismod ultricies commodo arcu elementum suspendisse id dictumst at ut vestibulum conubia quisque a himenaeos dictum proin dis purus integer mollis parturient eros scelerisque dis libero parturient magnis.</p>
+
+                <h2>Follow Me</h2>
+                <div class="social">
+                    <a href="#" title="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M23 5a9 9 0 0 1-2.6.7A4.5 4.5 0 0 0 22.4 3a9 9 0 0 1-2.9 1.1A4.5 4.5 0 0 0 11.8 8 12.8 12.8 0 0 1 2.5 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6 4.5 4.5 0 0 0 3.6 4.5 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 8 20.3c8.3 0 12.8-6.9 12.8-12.8v-.6A9 9 0 0 0 23 5z"/></svg>
+                    </a>
+                    <a href="#" title="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>
+                    </a>
+                    <a href="#" title="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact">
+                <h2>Get in Touch</h2>
+                <form>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Name">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Email">
+
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Message"></textarea>
+
+                    <button type="submit" class="button blue">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        &copy; Untitled Design: <a href="#">TEMPLATED</a>. Images: <a href="https://unsplash.com">Unsplash</a>.
+    </footer>
+
+</body>
+</html>
